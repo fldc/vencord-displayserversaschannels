@@ -1,0 +1,114 @@
+/* Keep Discord's existing channel column width when widening the server rail. */
+[class*="sidebar_"]:has(> .vc-dsac):not([data-collapsed="true"], [class*="channelListHidden_"]) {
+    width: calc(var(--custom-guild-sidebar-width) - var(--custom-guild-list-width) + var(--dsac-width, 240px)) !important;
+}
+
+[class*="sidebar_"]:has(> .vc-dsac):is([data-collapsed="true"], [class*="channelListHidden_"]) {
+    width: var(--dsac-width, 240px) !important;
+}
+
+nav.vc-dsac {
+    --custom-guild-list-width: var(--dsac-width, 240px);
+    --dsac-icon: 22px;
+    --dsac-indent: 8px;
+    --dsac-fill: color-mix(in srgb, var(--text-default) 10%, transparent);
+    --dsac-edge: color-mix(in srgb, var(--text-default) 13%, transparent);
+    --dsac-accent: var(--oc-accent, var(--text-brand, var(--text-strong)));
+}
+
+.vc-dsac [class*="folderGroupBackground_"] {
+    inset-inline: 5px;
+    width: auto;
+}
+
+.vc-dsac [class*="folderGuildsList_"] {
+    /* Discord computes the expanded height from the original icon size. */
+    height: auto !important;
+    --dsac-indent: 22px;
+}
+
+.vc-dsac [class*="guildSeparator_"] {
+    width: calc(var(--dsac-width, 240px) - 24px);
+}
+
+.vc-dsac [data-dsac-name] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    height: var(--dsac-height, 32px) !important;
+    flex-shrink: 0;
+    width: calc(var(--dsac-width, 240px) - 16px);
+    margin: 0 8px !important;
+    background-color: var(--dsac-fill);
+    box-shadow: inset 0 0 0 1px var(--dsac-edge);
+    padding-inline: var(--dsac-indent) 8px;
+    cursor: pointer;
+    color: var(--interactive-text-default, var(--text-default));
+    border-radius: 4px;
+    font: 400 min(14px, calc(var(--dsac-height, 32px) * .7))/1.2 var(--font-primary);
+}
+
+.vc-dsac [data-dsac-name]::after {
+    content: attr(data-dsac-name);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    unicode-bidi: isolate;
+    order: 2;
+}
+
+.vc-dsac [data-dsac-name] > :has([role="treeitem"], [data-list-item-id], [class*="guildsError_"]),
+.vc-dsac [data-dsac-name] > :is([role="treeitem"], [data-list-item-id], [class*="guildsError_"]) {
+    flex: none;
+    zoom: .55;
+    margin-inline-end: 10px;
+}
+
+.vc-dsac [data-dsac-hide] > :has([role="treeitem"], [data-list-item-id]) {
+    position: absolute;
+    inset-inline-end: 0;
+}
+
+.vc-dsac [data-dsac-hide] :is([role="treeitem"], [data-list-item-id]) {
+    opacity: 0;
+}
+
+.vc-dsac [data-dsac-hide] {
+    padding-inline-end: calc(var(--dsac-icon) + 10px);
+}
+
+.vc-dsac [data-dsac-badge]::before {
+    content: attr(data-dsac-badge);
+    order: 1;
+    margin-inline-end: 5px;
+    color: var(--dsac-accent);
+    font-weight: 700;
+}
+
+.vc-dsac [data-dsac-muted] {
+    color: var(--text-muted);
+}
+
+.vc-dsac [data-dsac-name]:is(:hover, :focus-within) {
+    background: color-mix(in srgb, var(--text-default) 17%, transparent);
+    color: var(--text-strong);
+}
+
+.vc-dsac [data-dsac-name]:has([aria-selected="true"]) {
+    background: color-mix(in srgb, var(--dsac-accent) 42%, var(--background-base-lowest));
+    box-shadow: inset 0 0 0 1px var(--dsac-accent);
+    color: var(--text-strong);
+}
+
+.vc-dsac [data-dsac-name] > [class*="overlay_"] {
+    inset-inline-start: -8px;
+}
+
+.vc-dsac :is([class*="scroller_"], [role="group"]):has([data-dsac-name]) {
+    row-gap: 6px !important;
+}
+
+.vc-dsac [data-dsac-name] :is([class*="icon_"], [class*="childWrapper_"]) {
+    border-radius: 50%;
+}
