@@ -1,10 +1,10 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# DisplayServersAsChannels for Vesktop
+# DisplayServersAsChannels for Vencord
 
 A Vencord user plugin inspired by [DevilBro’s BetterDiscord plugin](https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/DisplayServersAsChannels). It expands the server rail into named rows while keeping Discord’s own server controls, folder order, unread indicators and context menus. Drag the original icons to reorder servers.
 
-## Load in Vesktop
+## Install in Vesktop
 
 1. If this is a fresh checkout, install Git, Node.js and pnpm, then run `./build.sh`. The script downloads a pinned Vencord revision into `.build`, type-checks it and creates `dist`.
 2. In **User Settings → Vesktop Settings → Open Developer Settings**, choose **Change** under **Vencord Location**. Select this project’s `dist` directory and restart Vesktop.
