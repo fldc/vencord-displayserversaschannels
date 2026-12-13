@@ -30,3 +30,7 @@ Verified, partner and boost badges use compact symbols (✓, ∞, ♦). Discord 
 ## Maintenance
 
 The custom build has the Vencord updater disabled to prevent replacing the plugin. To update Vencord, change the pinned revision in `build.sh`, rerun it and restart Vesktop. Discord layout changes may also require selector updates in the plugin. To return to the bundled Vencord, select **Reset** under **Vencord Location** and restart.
+
+## License
+
+This plugin is licensed under the GNU General Public License, version 3 or later. [Full license text](LICENSE)
