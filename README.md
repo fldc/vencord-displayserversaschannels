@@ -4,11 +4,19 @@
 
 A Vencord user plugin inspired by [DevilBro’s BetterDiscord plugin](https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/DisplayServersAsChannels). It expands the server rail into named rows while keeping Discord’s own server controls, folder order, unread indicators and context menus. Drag the original icons to reorder servers.
 
-## Install in Vesktop
+## Install in Vencord
 
-1. If this is a fresh checkout, install Git, Node.js and pnpm, then run `./build.sh`. The script downloads a pinned Vencord revision into `.build`, type-checks it and creates `dist`.
+Copy `index.ts` and `style.css` into `src/userplugins/displayServersAsChannels/` in your Vencord source checkout. Rebuild and install Vencord for your client, then restart and enable **DisplayServersAsChannels** under **Vencord → Plugins**. [Vencord installation guide](https://docs.vencord.dev/installing/)
+
+### Build and load with Vesktop
+
+1. Install Git, Node.js and pnpm, then run `./build.sh` from this repository. The script downloads a pinned Vencord revision into `.build`, type-checks it and creates a Vesktop-compatible build in `dist`.
 2. In **User Settings → Vesktop Settings → Open Developer Settings**, choose **Change** under **Vencord Location**. Select this project’s `dist` directory and restart Vesktop.
-3. In **Vencord → Plugins**, enable **DisplayServersAsChannels**. Use its gear button to change the defaults below.
+3. In **Vencord → Plugins**, enable **DisplayServersAsChannels**.
+
+## Plugin settings
+
+Open the plugin’s gear menu to change these defaults.
 
 | Setting | Default |
 | --- | --- |
@@ -22,5 +30,3 @@ Verified, partner and boost badges use compact symbols (✓, ∞, ♦). Discord 
 ## Maintenance
 
 The custom build has the Vencord updater disabled to prevent replacing the plugin. To update Vencord, change the pinned revision in `build.sh`, rerun it and restart Vesktop. Discord layout changes may also require selector updates in the plugin. To return to the bundled Vencord, select **Reset** under **Vencord Location** and restart.
-
-If you already maintain a custom Vencord build, copy only `index.ts` and `style.css` to `src/userplugins/displayServersAsChannels/` in that checkout and rebuild it to keep your other user plugins.
